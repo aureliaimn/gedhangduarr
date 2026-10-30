@@ -1,4 +1,4 @@
-import { ITEMS } from '../config/site.js';
+import { ADDONS, ITEMS, VARIAN } from '../config/site.js';
 import { rupiah } from '../lib/order.js';
 
 // Foto menu: taruh file di src/assets/menu/ dengan nama sesuai id menu,
@@ -20,9 +20,14 @@ function Card({ item, qty, onTambah }) {
         </div>
         <h3 className="text-3xl leading-tight text-sun">{item.nama}</h3>
         <p className="mt-3 text-xl font-extrabold">{rupiah(item.harga)}</p>
+        {item.boombana > 0 && (
+          <p className="mt-2 text-sm text-white/85">
+            Varian: {VARIAN.join(', ')}<br />Add-on: Tabur Milo, Karamel (opsional, +Rp1.000/Boombana)
+          </p>
+        )}
         <div className="mt-auto pt-6">
           <button type="button" className="btn w-full" onClick={() => onTambah(item.id)}>
-            {qty ? `Tambah lagi (${qty})` : 'Tambah ke pesanan'}
+            {qty ? `Tambah lagi (${qty})` : item.boombana > 0 ? 'Pilih varian' : 'Tambah ke pesanan'}
           </button>
         </div>
       </article>

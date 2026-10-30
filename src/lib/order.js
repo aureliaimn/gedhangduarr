@@ -1,16 +1,31 @@
-import { SITE, BY_ID } from '../config/site.js';
+import { SITE, BY_ID, ADDON_BY_ID } from '../config/site.js';
 
 export const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
 export const makeOrderId = () => {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   return `GD-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 };
-export const barisPesanan = (rows) => rows.map((r, i) => `${i + 1}. ${BY_ID[r.id].nama} x${r.qty} = ${rupiah(BY_ID[r.id].harga * r.qty)}`);
+
+// Satu baris pesanan = { uid, id, qty, units }. units = daftar Boombana: { varian, addon } (addon: id add-on atau '' = tanpa)
+export const kosongUnits = (n) => Array.from({ length: n }, () => ({ varian: '', addon: '' }));
+const hargaAddon = (u) => (u.addon ? ADDON_BY_ID[u.addon].harga : 0);
+export const hargaBaris = (r) => BY_ID[r.id].harga * r.qty + r.units.reduce((a, u) => a + hargaAddon(u), 0);
+export const totalPesanan = (rows) => rows.reduce((a, r) => a + hargaBaris(r), 0);
+export const jumlahItem = (rows) => rows.reduce((a, r) => a + r.qty, 0);
+
+export const namaAddon = (k) => { const a = ADDON_BY_ID[k]; return a.harga ? `${a.nama} (+${rupiah(a.harga)})` : a.nama; };
+export const ringkasUnit = (u) => [u.varian, u.addon && namaAddon(u.addon)].filter(Boolean).join(' + ');
+export const labelUnit = (r, i) => (r.units.length > 1 ? `Boombana ${i + 1}` : 'Boombana');
+
+export const barisPesanan = (rows) => rows.flatMap((r, i) => [
+  `${i + 1}. ${BY_ID[r.id].nama} x${r.qty} = ${rupiah(hargaBaris(r))}`,
+  ...r.units.map((u, k) => `   - ${r.units.length > 1 ? `${labelUnit(r, k)}: ` : ''}${ringkasUnit(u)}`),
+]);
 
 // metode: 'QRIS' atau 'Cash'
 export function buildMessage({ id, form, rows, total, metode }) {
   return [
-    `*PESANAN ${SITE.nama.toUpperCase()}*`,
+    `*PESANAN BARU ${SITE.nama.toUpperCase()}*`,
     id && `No. Pesanan: ${id}`,
     '',
     `Nama Lengkap: ${form.nama.trim() || '-'}`,

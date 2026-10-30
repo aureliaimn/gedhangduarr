@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BY_ID } from '../config/site.js';
-import { buildMessage, makeOrderId, rupiah, submitOrder, waLink } from '../lib/order.js';
+import { buildMessage, hargaBaris, labelUnit, makeOrderId, ringkasUnit, rupiah, submitOrder, waLink } from '../lib/order.js';
 import PhoneMockup from './PhoneMockup.jsx';
 import QrisCard from './QrisCard.jsx';
 import mascot from '../assets/mascot.png';
@@ -8,6 +8,8 @@ import mascot from '../assets/mascot.png';
 const L = 'mb-1 block text-xs font-extrabold uppercase tracking-wide';
 const Star = () => <span className="text-red-600"> *</span>;
 
+// Kartu bernomor, nomornya bergaya kacamata goggle seperti di "Cara Pesan".
+// grow = kartu ini yang memanjang/menyusut mengikuti tinggi mockup (isinya scroll kalau kepanjangan).
 function Kartu({ no, judul, grow, children }) {
   return (
     <div className={`rounded-3xl bg-paper p-5 text-ink shadow-lg sm:p-6 lg:p-4 ${grow ? 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col' : ''}`}>
@@ -20,7 +22,7 @@ function Kartu({ no, judul, grow, children }) {
   );
 }
 
-export default function OrderForm({ rows, ubah, total }) {
+export default function OrderForm({ rows, total, onQty, onEdit, onHapus }) {
   const [form, setForm] = useState({ nama: '', wa: '' });
   const [cash, setCash] = useState(false);
   const [err, setErr] = useState('');
@@ -50,11 +52,12 @@ export default function OrderForm({ rows, ubah, total }) {
         <div className="mb-10 flex items-end justify-center gap-4">
           <img src={mascot} alt="" width="80" height="104" className="w-16 origin-bottom animate-bob sm:w-20" />
           <div>
-            <h2 className="text-4xl text-sun sm:text-5xl">Pemesanan</h2>
+            <h2 className="text-4xl text-sun sm:text-5xl">Pesananmu</h2>
             <p className="mt-2">Data di bawah dikirim ke admin lewat WhatsApp.</p>
           </div>
         </div>
 
+        {/* Di layar lebar, form dan mockup sama tinggi (840px). Mockup asli 300px x 628px, diperbesar 1.337x. */}
         <div className="grid gap-8 lg:h-[840px] lg:grid-cols-[minmax(0,1fr)_401px] lg:grid-rows-[minmax(0,1fr)]">
           <form onSubmit={kirim} noValidate className="flex flex-col gap-4 lg:h-full lg:min-h-0 lg:gap-3">
             <Kartu no="1" judul={<>Pilihan Varian &amp; Jumlah<Star /></>} grow>
@@ -66,16 +69,28 @@ export default function OrderForm({ rows, ubah, total }) {
               ) : (
                 <ul className="grid gap-2">
                   {rows.map((r) => (
-                    <li key={r.id} className="flex items-center justify-between gap-3 rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 lg:py-2">
-                      <span className="min-w-0 flex-1">
-                        <b className="block leading-tight">{BY_ID[r.id].nama}</b>
-                        <small>{rupiah(BY_ID[r.id].harga)} x {r.qty} = <strong>{rupiah(BY_ID[r.id].harga * r.qty)}</strong></small>
-                      </span>
-                      <span className="flex items-center gap-1 rounded-full bg-paper p-1">
-                        <button type="button" aria-label={`Kurangi ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => ubah(r.id, -1)}>-</button>
-                        <output className="w-6 text-center font-extrabold">{r.qty}</output>
-                        <button type="button" aria-label={`Tambah ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => ubah(r.id, 1)}>+</button>
-                      </span>
+                    <li key={r.uid} className="rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 lg:py-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="min-w-0 flex-1">
+                          <b className="block leading-tight">{BY_ID[r.id].nama}</b>
+                          {r.units.map((u, k) => (
+                            <small key={k} className="block text-ink/80">{r.units.length > 1 ? `${labelUnit(r, k)}: ` : ''}{ringkasUnit(u)}</small>
+                          ))}
+                          <small className="block font-bold">{rupiah(hargaBaris(r))}</small>
+                        </span>
+                        {r.units.length > 0 ? (
+                          <span className="flex shrink-0 items-center gap-1.5">
+                            <button type="button" onClick={() => onEdit(r.uid)} className="chip !py-1 text-sm">Ubah</button>
+                            <button type="button" aria-label={`Hapus ${BY_ID[r.id].nama}`} onClick={() => onHapus(r.uid)} className="h-8 w-8 rounded-full bg-ink/10 font-extrabold transition hover:bg-red-600 hover:text-white active:scale-90">×</button>
+                          </span>
+                        ) : (
+                          <span className="flex shrink-0 items-center gap-1 rounded-full bg-paper p-1">
+                            <button type="button" aria-label={`Kurangi ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => onQty(r.uid, -1)}>−</button>
+                            <output className="w-6 text-center font-extrabold">{r.qty}</output>
+                            <button type="button" aria-label={`Tambah ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => onQty(r.uid, 1)}>+</button>
+                          </span>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -96,7 +111,7 @@ export default function OrderForm({ rows, ubah, total }) {
             </Kartu>
 
             <Kartu no="3" judul="Metode Pembayaran">
-              <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-ink/15 bg-white px-4 py-2.5 transition hover:border-ink has-[:checked]:border-brand has-[:checked]:bg-brand/5">
+              <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-ink/15 bg-white px-4 py-2.5 transition hover:border-ink has-[:checked]:border-brand has-[:checked]:bg-sun/30">
                 <input type="checkbox" checked={cash} onChange={(e) => setCash(e.target.checked)} className="h-5 w-5 shrink-0 accent-brand" />
                 <span><b className="block leading-tight">Bayar Cash</b><small>Centang kalau mau bayar langsung, tanpa QRIS.</small></span>
               </label>
@@ -113,10 +128,8 @@ export default function OrderForm({ rows, ubah, total }) {
             </div>
           </form>
 
-          <div className="flex w-full justify-center lg:block">
-            <div className="mx-auto w-[min(82vw,280px)] max-w-[300px] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
-              <PhoneMockup pesan={buildMessage({ form, rows, total, metode })} />
-            </div>
+          <div className="hidden lg:block">
+            <div className="w-[300px] origin-top-left lg:scale-[1.337]"><PhoneMockup pesan={buildMessage({ form, rows, total, metode })} /></div>
           </div>
         </div>
       </div>
