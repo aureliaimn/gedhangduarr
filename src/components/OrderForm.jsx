@@ -114,7 +114,7 @@ export default function OrderForm({ rows, ubah, total }) {
           </form>
 
           <div className="flex w-full justify-center lg:block">
-            <div className="mx-auto w-[min(82vw,300px)] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
+            <div className="mx-auto w-[min(82vw,280px)] max-w-[300px] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
               <PhoneMockup pesan={buildMessage({ form, rows, total, metode })} />
             </div>
           </div>
