@@ -8,8 +8,6 @@ import mascot from '../assets/mascot.png';
 const L = 'mb-1 block text-xs font-extrabold uppercase tracking-wide';
 const Star = () => <span className="text-red-600"> *</span>;
 
-// Kartu bernomor, nomornya bergaya kacamata goggle seperti di "Cara Pesan".
-// grow = kartu ini yang memanjang/menyusut mengikuti tinggi mockup (isinya scroll kalau kepanjangan).
 function Kartu({ no, judul, grow, children }) {
   return (
     <div className={`rounded-3xl bg-paper p-5 text-ink shadow-lg sm:p-6 lg:p-4 ${grow ? 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col' : ''}`}>
@@ -116,7 +114,7 @@ export default function OrderForm({ rows, ubah, total }) {
           </form>
 
           <div className="flex w-full justify-center lg:block">
-            <div className="w-[240px] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
+            <div className="mx-auto w-[min(82vw,300px)] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
               <PhoneMockup pesan={buildMessage({ form, rows, total, metode })} />
             </div>
           </div>
