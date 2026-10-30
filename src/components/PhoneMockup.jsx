@@ -44,9 +44,9 @@ export default function PhoneMockup({ pesan }) {
   useEffect(() => { chat.current.scrollTop = chat.current.scrollHeight; }, [pesan]);
 
   return (
-    // Pembungkus: bikin mockup selalu di tengah, apa pun parent-nya
-    <div className="flex w-full justify-center">
-      <div role="img" aria-label="Pratinjau chat WhatsApp ke admin di iPhone 17 Pro Max" className="relative w-[300px] max-w-full shrink-0">
+    // Pembungkus: bikin mockup selalu di tengah
+    <div className="flex justify-center">
+      <div role="img" aria-label="Pratinjau chat WhatsApp ke admin di iPhone 17 Pro Max" className="relative w-[300px] shrink-0">
         <Btn side="l" top={92} h={30} /><Btn side="l" top={140} h={48} /><Btn side="l" top={200} h={48} />
         <Btn side="r" top={160} h={80} /><Btn side="r" top={300} h={56} />
         <div className="rounded-[3.2rem] bg-gradient-to-br from-[#d9d5ce] via-[#8d8982] to-[#cdc9c2] p-[3px] shadow-2xl">
