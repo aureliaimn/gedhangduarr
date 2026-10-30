@@ -1,19 +1,15 @@
 import { useEffect, useRef } from 'react';
 import avatar from '../assets/logo-circle.png';
 
-// Mockup iPhone 17 Pro Max (rangka titanium, Dynamic Island, rasio layar 1320x2868)
-// dengan tampilan chat WhatsApp versi iOS dan bubble gaya iMessage.
 const BLUE = '#007aff';
 const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
 
-// Format WhatsApp: *teks* jadi huruf tebal
 const fmt = (t) => t.split(/(\*[^*\n]+\*)/g).map((p, i) => (p.length > 2 && p.startsWith('*') && p.endsWith('*') ? <b key={i}>{p.slice(1, -1)}</b> : p));
 
 const Btn = ({ side, top, h }) => (
   <span aria-hidden="true" style={{ top, height: h }} className={`absolute w-[3px] bg-[#8d8982] ${side === 'l' ? '-left-[3px] rounded-l' : '-right-[3px] rounded-r'}`} />
 );
 
-// Bubble ala iMessage: keluar biru, masuk abu-abu, ada ekor, tanpa jam/centang
 function Bubble({ masuk, children }) {
   const warna = masuk ? '#ffffff' : BLUE;
   return (
@@ -40,7 +36,6 @@ function Bubble({ masuk, children }) {
 
 export default function PhoneMockup({ pesan }) {
   const chat = useRef(null);
-  // Chat mulai dari atas; kalau pesan panjang, otomatis scroll ke pesan terbaru
   useEffect(() => { chat.current.scrollTop = chat.current.scrollHeight; }, [pesan]);
 
   return (
@@ -50,19 +45,30 @@ export default function PhoneMockup({ pesan }) {
       <div className="rounded-[3.2rem] bg-gradient-to-br from-[#d9d5ce] via-[#8d8982] to-[#cdc9c2] p-[3px] shadow-2xl">
         <div className="rounded-[3.1rem] bg-black p-[7px]">
           <div style={{ fontFamily: FONT }} className="relative flex aspect-[1320/2868] w-full flex-col overflow-hidden rounded-[2.5rem] bg-[#f6f6f6] text-black">
-            {/* Dynamic Island */}
             <span className="absolute left-1/2 top-[9px] z-10 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black" />
 
-            {/* Status bar iOS */}
             <div className="flex items-center justify-between px-7 pb-1 pt-[14px] text-[13px] font-semibold">
               <span>9:41</span>
               <span className="flex items-center gap-[5px]">
-                <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1-1.1A10.1 10.1 0 0 0 8 .7 10.1 10.1 0 0 0 1 3.5l1 1.1a8.6 8.6 0 0 1 6-1.4Z" /></svg>
-                <svg width="27" height="13" viewBox="0 0 27 13" fill="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".9" /><path d="M24 3.8h2v5.4h-2z" fill="currentColor" /></svg>
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true" className="text-black">
+                  <path d="M0 8.2c1.4-2 3.9-3.6 7.2-3.6 3.3 0 5.8 1.6 7.8 3.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M3.5 5.1a7.5 7.5 0 0 1 11 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M6.5 2.2a4.5 4.5 0 0 1 5 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <circle cx="9" cy="9.1" r="1.1" fill="currentColor" />
+                </svg>
+                <svg width="21" height="12" viewBox="0 0 21 12" fill="none" aria-hidden="true" className="text-black">
+                  <path d="M1.5 9.7V4.5c0-1.6 1.3-2.9 2.9-2.9H7c1.6 0 2.9 1.3 2.9 2.9v5.2H1.5Z" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M9.8 9V3.7c0-1.3 1.1-2.4 2.4-2.4h1.3a2.4 2.4 0 0 1 2.4 2.4V9" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M4.5 7.4h8.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </svg>
+                <svg width="30" height="13" viewBox="0 0 30 13" fill="none" aria-hidden="true" className="text-black">
+                  <rect x="1" y="2.3" width="23" height="8.5" rx="2.3" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M25.5 5.1h3.1a1.2 1.2 0 0 1 1.2 1.2v.9a1.2 1.2 0 0 1-1.2 1.2h-3.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <rect x="3.2" y="4.2" width="18.5" height="4.6" rx="1.1" fill="currentColor" />
+                </svg>
               </span>
             </div>
 
-            {/* Header chat WhatsApp iOS */}
             <div className="flex items-center gap-1.5 border-b border-black/10 bg-[#f6f6f6] px-2 pb-2 pt-1">
               <span className="flex items-center gap-1" style={{ color: BLUE }}>
                 <svg width="10" height="17" viewBox="0 0 10 17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 1.3 2 8.5l6.5 7.2" /></svg>
@@ -79,7 +85,6 @@ export default function PhoneMockup({ pesan }) {
               </span>
             </div>
 
-            {/* Area chat */}
             <div ref={chat} className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto bg-[#efeae2] px-3 pb-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ backgroundImage: 'radial-gradient(#d6d1ca 1px, transparent 1px)', backgroundSize: '12px 12px' }}>
               <p className="mx-auto mb-1 rounded-md bg-[#fff3c5] px-2 py-1 text-center text-[9px] leading-snug text-[#54656f]">Pesan dan panggilan terenkripsi end-to-end.</p>
               <p className="mx-auto rounded-md bg-white/90 px-2 py-0.5 text-[9px] text-[#54656f]">Hari ini</p>
@@ -87,7 +92,6 @@ export default function PhoneMockup({ pesan }) {
               <Bubble>{fmt(pesan)}</Bubble>
             </div>
 
-            {/* Kolom ketik + home indicator */}
             <div className="border-t border-black/10 bg-[#f6f6f6] px-2.5 pt-2">
               <div className="flex items-center gap-2.5" style={{ color: BLUE }}>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M11 4v14M4 11h14" /></svg>
