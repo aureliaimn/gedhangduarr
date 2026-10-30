@@ -57,15 +57,15 @@ export default function PhoneMockup({ pesan }) {
             <div className="flex items-center justify-between px-7 pb-1 pt-[14px] text-[13px] font-semibold">
               <span>9:41</span>
               <span className="flex items-center gap-[5px]">
-                <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1-1.1A10.1 10.1 0 0 0 8 .7 10.1 10.1 0 0 0 1 3.5l1 1.1a8.6 8.6 0 0 1 6-1.4Z" /></svg>
-                <svg width="27" height="13" viewBox="0 0 27 13" fill="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".9" /><path d="M24 3.8h2v5.4h-2z" fill="currentColor" /></svg>
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1-1.1A10.1 10.1 0 0 0 8 .7 10.1 10.1 0 0 0 1 3.5l1 1.1a8.6 8.6 0 0 1 6-2.4z" /><path d="M8 5.9c1.3 0 2.5.5 3.4 1.3l1-1.1A7 7 0 0 0 8 4.4a7 7 0 0 0-4.4 1.7l1 1.1c.9-.8 2.1-1.3 3.4-1.3z" /><circle cx="8" cy="9.4" r="1.4" /></svg>
+                <svg width="27" height="13" viewBox="0 0 27 13" fill="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4" /><rect x="2" y="2" width="19" height="9" rx="2.3" /><path d="M24 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" opacity=".5" /></svg>
               </span>
             </div>
 
             {/* Header chat WhatsApp iOS */}
             <div className="flex items-center gap-1.5 border-b border-black/10 bg-[#f6f6f6] px-2 pb-2 pt-1">
               <span className="flex items-center gap-1" style={{ color: BLUE }}>
-                <svg width="10" height="17" viewBox="0 0 10 17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 1.3 2 8.5l6.5 7.2" /></svg>
+                <svg width="10" height="17" viewBox="0 0 10 17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 1.5 1.5 8.5l7 7" /></svg>
                 <span className="text-[13px]">Chats</span>
               </span>
               <img src={avatar} alt="" className="h-8 w-8 rounded-full" />
@@ -75,12 +75,12 @@ export default function PhoneMockup({ pesan }) {
               </div>
               <span className="flex items-center gap-3.5" style={{ color: BLUE }}>
                 <svg width="22" height="16" viewBox="0 0 22 16" fill="currentColor" aria-hidden="true"><rect x="0" y="1" width="14" height="14" rx="3.5" /><path d="M16 6.2 21 3v10l-5-3.2z" /></svg>
-                <svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.6 1.5 3.4 1.9C2.2 2.2 1.4 3.4 1.7 4.8c1.5 6.7 6.8 12 13.5 13.5 1.4.3 2.6-.5 2.9-1.3l.8-2.4-4.8-2.1-1.8 1.2c-1.1-.5-2.2-1.4-3.2-2.7l1.4-1.8-4.6-4.7Z" /></svg>
+                <svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.6 1.5 3.4 1.9C2.2 2.2 1.4 3.4 1.7 4.8c1.5 6.7 6.8 12 13.5 13.5 1.4.3 2.6-.5 2.9-1.7l.4-2.2-4-1.7-1.9 1.9C9.9 13.4 7.7 11.2 6.4 8.5l1.9-1.9z" /></svg>
               </span>
             </div>
 
             {/* Area chat */}
-            <div ref={chat} className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto bg-[#efeae2] px-3 pb-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ backgroundImage: 'radial-gradient(#d6d1ca 1px, transparent 1px)', backgroundSize: '12px 12px' }}>
+            <div ref={chat} className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto bg-[#efeae2] px-3 pb-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px)', backgroundSize: '14px 14px' }}>
               <p className="mx-auto mb-1 rounded-md bg-[#fff3c5] px-2 py-1 text-center text-[9px] leading-snug text-[#54656f]">Pesan dan panggilan terenkripsi end-to-end.</p>
               <p className="mx-auto rounded-md bg-white/90 px-2 py-0.5 text-[9px] text-[#54656f]">Hari ini</p>
               <Bubble masuk>Halo! Mau pesan apa hari ini?</Bubble>
@@ -93,10 +93,10 @@ export default function PhoneMockup({ pesan }) {
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M11 4v14M4 11h14" /></svg>
                 <span className="flex h-8 flex-1 items-center justify-between rounded-full border border-black/15 bg-white px-3 text-[12px] text-black/35">
                   Pesan
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" strokeWidth="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M5 9.5c.8 1.2 1.7 1.7 3 1.7 1.3 0 2.2-.5 3-1.7" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" strokeWidth="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M5 9.5c.8 1.2 1.7 1.7 3 1.7s2.2-.5 3-1.7M5.8 6v1M10.2 6v1" strokeLinecap="round" /></svg>
                 </span>
-                <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5A2 2 0 0 1 4 3.5h2.2l1.3 2.6h8.5A2 2 0 0 1 18 8.1v4.2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.8Z" /></svg>
-                <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="12" rx="2" /><path d="M4.5 18.5c.2 1.2 1.1 2 2.7 2s2.5-.8 2.7-2" /></svg>
+                <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5A2 2 0 0 1 4 3.5h2.2l1.3-2h7l1.3 2H18a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" /><circle cx="11" cy="9.5" r="3.6" /></svg>
+                <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="12" rx="3.5" /><path d="M1.5 10.5a6.5 6.5 0 0 0 13 0M8 17v3.5" /></svg>
               </div>
               <span className="mx-auto mb-1.5 mt-2 block h-1 w-28 rounded-full bg-black" />
             </div>
