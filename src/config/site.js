@@ -23,8 +23,8 @@ export const ADDON_BY_ID = Object.fromEntries(ADDONS.map((a) => [a.id, a]));
 export const ITEMS = [
   { id: 'boombana', nama: 'Boombana', harga: 10000, jenis: 'produk', boombana: 1 },
   { id: 'icenana', nama: 'Ice Nana', harga: 8000, jenis: 'produk', boombana: 0 },
-  { id: 'paket-mix', nama: 'Boombana + Ice Nana', harga: 17000, jenis: 'paket', boombana: 1 },
-  { id: 'paket-3', nama: '3 Paket Boombana', harga: 28000, jenis: 'paket', boombana: 3 },
-  { id: 'paket-5', nama: '5 Paket Boombana', harga: 45000, jenis: 'paket', boombana: 5 },
+  { id: 'paket-mix', nama: 'Bundling Uno', harga: 17000, jenis: 'paket', boombana: 1 },
+  { id: 'paket-3', nama: 'Bundling Tres', harga: 28000, jenis: 'paket', boombana: 3 },
+  { id: 'paket-5', nama: 'Bundling Bunch', harga: 45000, jenis: 'paket', boombana: 5 },
 ];
 export const BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));

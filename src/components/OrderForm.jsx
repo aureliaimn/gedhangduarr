@@ -128,7 +128,8 @@ export default function OrderForm({ rows, total, onQty, onEdit, onHapus }) {
             </div>
           </form>
 
-          <div className="hidden lg:block">
+          {/* HP: mockup tampil di bawah form, di tengah. Laptop: di kanan, diperbesar. */}
+          <div className="flex justify-center lg:block">
             <div className="w-[300px] origin-top-left lg:scale-[1.337]"><PhoneMockup pesan={buildMessage({ form, rows, total, metode })} /></div>
           </div>
         </div>

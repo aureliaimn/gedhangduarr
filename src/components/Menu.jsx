@@ -3,7 +3,7 @@ import { rupiah } from '../lib/order.js';
 
 // Foto menu: taruh file di src/assets/menu/ dengan nama sesuai id menu,
 // mis. boombana.jpg, icenana.jpg, paket-mix.jpg, paket-3.jpg, paket-5.jpg (png/jpg/jpeg/webp).
-const FOTO = import.meta.glob('../assets/menu/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const FOTO = import.meta.glob('../assets/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
 const fotoDari = (id) => Object.entries(FOTO).find(([path]) => path.split('/').pop().replace(/\.\w+$/, '') === id)?.[1];
 
 function Card({ item, qty, onTambah }) {
