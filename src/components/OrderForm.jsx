@@ -57,7 +57,6 @@ export default function OrderForm({ rows, ubah, total }) {
           </div>
         </div>
 
-        {/* Di layar lebar, form dan mockup sama tinggi (840px). Mockup asli 300px x 628px, diperbesar 1.337x. */}
         <div className="grid gap-8 lg:h-[840px] lg:grid-cols-[minmax(0,1fr)_401px] lg:grid-rows-[minmax(0,1fr)]">
           <form onSubmit={kirim} noValidate className="flex flex-col gap-4 lg:h-full lg:min-h-0 lg:gap-3">
             <Kartu no="1" judul={<>Pilihan Varian &amp; Jumlah<Star /></>} grow>
@@ -116,7 +115,7 @@ export default function OrderForm({ rows, ubah, total }) {
             </div>
           </form>
 
-          <div className="flex justify-center lg:block">
+          <div className="flex w-full justify-center lg:block">
             <div className="w-[240px] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
               <PhoneMockup pesan={buildMessage({ form, rows, total, metode })} />
             </div>
