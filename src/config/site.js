@@ -2,7 +2,7 @@
 export const SITE = {
   nama: 'Gedhangduarr', kota: 'Jember', tahun: 2026, instagram: 'gedhangduarr',
   // Tulisan berjalan di atas footer. Ganti, tambah, atau hapus teks di sini.
-  marquee: ['Rp8K GEDHANGDUARR', 'JEMBER', '2026', 'PESAN!'],
+  marquee: ['Ledakan Manis di Setiap Gigitan'],
   wa: import.meta.env.VITE_WA_NUMBER || '6285259889742',
   waTampil: import.meta.env.VITE_WA_DISPLAY || '0852-5988-9742',
   sheetUrl: import.meta.env.VITE_SHEET_URL || '',

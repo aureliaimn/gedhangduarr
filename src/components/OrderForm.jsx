@@ -52,7 +52,7 @@ export default function OrderForm({ rows, total, onQty, onEdit, onHapus }) {
         <div className="mb-10 flex items-end justify-center gap-4">
           <img src={mascot} alt="" width="80" height="104" className="w-16 origin-bottom animate-bob sm:w-20" />
           <div>
-            <h2 className="text-4xl text-sun sm:text-5xl">Pesananmu</h2>
+            <h2 className="text-4xl text-sun sm:text-5xl">Pemesanan</h2>
             <p className="mt-2">Data di bawah dikirim ke admin lewat WhatsApp.</p>
           </div>
         </div>

@@ -25,7 +25,7 @@ export const barisPesanan = (rows) => rows.flatMap((r, i) => [
 // metode: 'QRIS' atau 'Cash'
 export function buildMessage({ id, form, rows, total, metode }) {
   return [
-    `*PESANAN BARU ${SITE.nama.toUpperCase()}*`,
+    `*PESANAN ${SITE.nama.toUpperCase()}*`,
     id && `No. Pesanan: ${id}`,
     '',
     `Nama Lengkap: ${form.nama.trim() || '-'}`,
