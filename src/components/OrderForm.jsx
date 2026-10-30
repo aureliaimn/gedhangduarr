@@ -75,7 +75,7 @@ export default function OrderForm({ rows, ubah, total }) {
                         <small>{rupiah(BY_ID[r.id].harga)} x {r.qty} = <strong>{rupiah(BY_ID[r.id].harga * r.qty)}</strong></small>
                       </span>
                       <span className="flex items-center gap-1 rounded-full bg-paper p-1">
-                        <button type="button" aria-label={`Kurangi ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => ubah(r.id, -1)}>−</button>
+                        <button type="button" aria-label={`Kurangi ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => ubah(r.id, -1)}>-</button>
                         <output className="w-6 text-center font-extrabold">{r.qty}</output>
                         <button type="button" aria-label={`Tambah ${BY_ID[r.id].nama}`} className="h-8 w-8 rounded-full font-extrabold transition hover:bg-sun active:scale-90" onClick={() => ubah(r.id, 1)}>+</button>
                       </span>
@@ -99,7 +99,7 @@ export default function OrderForm({ rows, ubah, total }) {
             </Kartu>
 
             <Kartu no="3" judul="Metode Pembayaran">
-              <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-ink/15 bg-white px-4 py-2.5 transition hover:border-ink has-[:checked]:border-brand has-[:checked]:bg-sun/30">
+              <label className="mb-3 flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-ink/15 bg-white px-4 py-2.5 transition hover:border-ink has-[:checked]:border-brand has-[:checked]:bg-brand/5">
                 <input type="checkbox" checked={cash} onChange={(e) => setCash(e.target.checked)} className="h-5 w-5 shrink-0 accent-brand" />
                 <span><b className="block leading-tight">Bayar Cash</b><small>Centang kalau mau bayar langsung, tanpa QRIS.</small></span>
               </label>
@@ -116,8 +116,10 @@ export default function OrderForm({ rows, ubah, total }) {
             </div>
           </form>
 
-          <div className="hidden lg:block">
-            <div className="w-[300px] origin-top-left lg:scale-[1.337]"><PhoneMockup pesan={buildMessage({ form, rows, total, metode })} /></div>
+          <div className="flex justify-center lg:block">
+            <div className="w-[240px] sm:w-[280px] lg:w-[300px] lg:origin-top-left lg:scale-[1.337]">
+              <PhoneMockup pesan={buildMessage({ form, rows, total, metode })} />
+            </div>
           </div>
         </div>
       </div>
